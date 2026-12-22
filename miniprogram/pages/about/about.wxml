@@ -1,0 +1,30 @@
+<!-- pages/about/about.wxml 关于页：承载开发初心（不进入结果区，不干扰求助者） -->
+<view class="page">
+
+  <view class="hero">
+    <view class="hero-quote">毋以善小而不为</view>
+    <view class="hero-sub">为什么做这个小工具</view>
+  </view>
+
+  <view class="section">
+    <view class="para">不是每一个有困难的人，都能被镜头拍到、被转发、被看见。更多人只是在自己的日子里一个人扛着，不知道可以去哪里问、该准备什么、第一步该做什么。</view>
+  </view>
+
+  <view class="section">
+    <view class="para">我是一个AI爱好者。技术变化太快，常常有人还没反应过来，就被甩在后面。但比起讨论它取代了什么，我更在意它能帮到谁。</view>
+  </view>
+
+  <view class="section">
+    <view class="para">如果这个工具，能让一个没被看见的人知道自己可以去哪求助，让一句善意的话被准确送到需要的人手上——那就够了。</view>
+  </view>
+
+  <view class="closing">
+    <view class="closing-line">技术很快，善意很慢。</view>
+    <view class="closing-line">愿这份指引能帮到你。</view>
+  </view>
+
+  <view class="disclaimer safe-bottom">
+    本工具只整理国家层面公开救助政策框架，不代办申请、不保证结果。具体标准以你所在县（区）民政部门最新公开信息为准。
+  </view>
+
+</view>

@@ -1,0 +1,147 @@
+<!-- pages/index/index.wxml 单页：输入 + 模式二选一 + 生成 + 结果区 -->
+<view class="page">
+
+  <!-- 顶部品牌区 -->
+  <view class="hero">
+    <view class="hero-deco hero-deco-1"></view>
+    <view class="hero-deco hero-deco-2"></view>
+    <view class="hero-badge">公益 · 政策信息整理</view>
+    <view class="hero-title">让求助有路，让善意有方</view>
+    <view class="hero-subtitle">帮别人转交，帮自己申请</view>
+  </view>
+
+  <!-- 模式二选一 -->
+  <view class="section-label">你现在的角色是</view>
+  <view class="mode-switch">
+    <view
+      class="mode-item {{mode === 'transfer' ? 'active' : ''}}"
+      hover-class="mode-hover"
+      bindtap="onModeChange"
+      data-mode="transfer"
+    >
+      <view class="mode-icon mode-icon-transfer">援</view>
+      <view class="mode-content">
+        <view class="mode-title">我想帮别人看</view>
+        <view class="mode-desc">生成转交指引 · 可复制转发</view>
+      </view>
+      <view class="mode-check">✓</view>
+    </view>
+    <view
+      class="mode-item {{mode === 'self' ? 'active' : ''}}"
+      hover-class="mode-hover"
+      bindtap="onModeChange"
+      data-mode="self"
+    >
+      <view class="mode-icon mode-icon-self">助</view>
+      <view class="mode-content">
+        <view class="mode-title">查自己能申请什么</view>
+        <view class="mode-desc">生成自用指引 · 照着去办</view>
+      </view>
+      <view class="mode-check">✓</view>
+    </view>
+  </view>
+
+  <!-- 输入区 -->
+  <view class="section-label">描述一下情况</view>
+  <view class="input-card">
+    <textarea
+      class="textarea"
+      value="{{text}}"
+      bindinput="onInput"
+      placeholder="例如：孩子爸爸尿毒症透析，妈妈走了，孩子跟着奶奶，家里就爸爸打工收入，医疗费负担很重……"
+      placeholder-style="color:#aab4bb"
+      maxlength="500"
+      auto-height
+    />
+    <view class="input-footer">
+      <view class="privacy-tip">
+        <text class="privacy-dot">·</text>
+        <text>不用写姓名、电话等隐私信息</text>
+      </view>
+      <text class="char-count {{text.length >= 450 ? 'near-limit' : ''}}">{{text.length}}/500</text>
+    </view>
+  </view>
+
+  <!-- 生成按钮 -->
+  <button
+    class="generate-btn"
+    hover-class="generate-btn-hover"
+    hover-stay-time="150"
+    bindtap="onGenerate"
+    disabled="{{loading}}"
+    loading="{{loading}}"
+  >
+    {{loading ? '正在整理…' : '生成指引'}}
+  </button>
+  <view class="generate-hint">基于公开政策整理，仅供求助参考</view>
+
+  <!-- 三步指引（无结果时显示，填充空白 + 引导新用户） -->
+  <view wx:if="{{!card}}" class="guide-card">
+    <view class="guide-head">
+      <view class="guide-head-mark"></view>
+      <text>怎么用 · 三步</text>
+    </view>
+    <view class="guide-steps">
+      <view class="guide-step">
+        <view class="guide-num">1</view>
+        <view class="guide-step-body">
+          <view class="guide-step-title">写下情况</view>
+          <view class="guide-step-desc">用大白话描述遇到的困难，不用写隐私信息</view>
+        </view>
+      </view>
+      <view class="guide-step">
+        <view class="guide-num">2</view>
+        <view class="guide-step-body">
+          <view class="guide-step-title">生成指引</view>
+          <view class="guide-step-desc">选择帮别人或帮自己，点一下按钮</view>
+        </view>
+      </view>
+      <view class="guide-step">
+        <view class="guide-num">3</view>
+        <view class="guide-step-body">
+          <view class="guide-step-title">照着去做</view>
+          <view class="guide-step-desc">去窗口问、带齐材料；或复制转交给需要的人</view>
+        </view>
+      </view>
+    </view>
+    <view class="guide-footnote">指引只是信息整理，不是申请结果，最终以民政部门审核为准</view>
+  </view>
+
+  <!-- 补充信息提示 -->
+  <view wx:if="{{needInfo.length > 0}}" class="need-info">
+    <view class="need-info-head">还差一点信息</view>
+    <view wx:for="{{needInfo}}" wx:key="*this" class="need-info-line">· {{item}}</view>
+  </view>
+
+  <!-- 结果区 -->
+  <view wx:if="{{card}}" class="result-section">
+    <view class="result-head">
+      <view class="result-head-left">
+        <view class="result-mark"></view>
+        <text class="result-title">{{mode === 'transfer' ? '转交指引' : '自用指引'}}</text>
+      </view>
+      <text class="result-notice">政策信息整理 · 非申请结果</text>
+    </view>
+    <view class="result-card">
+      <view class="result-card-top"></view>
+      <text class="result-text">{{card}}</text>
+    </view>
+    <button class="copy-btn" hover-class="copy-btn-hover" hover-stay-time="150" bindtap="onCopy">
+      <text class="copy-icon">⧉</text>
+      <text>复制这份指引</text>
+    </button>
+  </view>
+
+  <!-- 关于入口 -->
+  <view class="about-entry" hover-class="about-entry-hover" bindtap="onGoAbout">
+    <view class="about-icon">✦</view>
+    <text>关于这个小工具</text>
+    <text class="about-arrow">›</text>
+  </view>
+
+  <!-- 底部固定说明 -->
+  <view class="footer-note safe-bottom">
+    本工具只整理公开政策信息，不代办申请。最终以乡镇（街道）或县级民政部门审核为准。
+  </view>
+
+</view>

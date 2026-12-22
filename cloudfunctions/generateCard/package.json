@@ -1,0 +1,12 @@
+{
+  "name": "generateCard",
+  "version": "1.0.0",
+  "description": "救助行动卡：情况描述 → 政策行动卡（混元 hy3）",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "3.0.5-beta.1"
+  },
+  "overrides": {
+    "sax": "1.8.1"
+  }
+}

@@ -1,0 +1,41 @@
+/* app.wxss 全局设计系统 */
+page {
+  /* 主色：沉稳青绿（公益感） */
+  --color-primary: #2b7a78;
+  --color-primary-deep: #1f5f5d;
+  --color-primary-light: #e8f3f1;
+  --color-primary-soft: #f2f8f7;
+  /* 暖色点缀：善意、温度 */
+  --color-accent: #d9a05b;
+  --color-accent-soft: #fdf6ec;
+  /* 文字与中性色 */
+  --color-text: #24313a;
+  --color-text-secondary: #7d8a93;
+  --color-text-tertiary: #a8b3ba;
+  --color-border: #e8edf0;
+  --color-bg: #f6f8f9;
+  --color-card: #ffffff;
+  /* 状态色 */
+  --color-warn-bg: #fff8e9;
+  --color-warn-text: #8a6d1f;
+  --color-warn-border: #f3e3b8;
+  /* 阴影 */
+  --shadow-sm: 0 2rpx 12rpx rgba(43, 122, 120, 0.06);
+  --shadow-md: 0 8rpx 32rpx rgba(43, 122, 120, 0.10);
+  --shadow-lg: 0 12rpx 40rpx rgba(31, 95, 93, 0.16);
+
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', sans-serif;
+  font-size: 28rpx;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  box-sizing: border-box;
+}
+
+view, text, textarea, button {
+  box-sizing: border-box;
+}
+
+.safe-bottom {
+  padding-bottom: constant(safe-area-inset-bottom);
+  padding-bottom: env(safe-area-inset-bottom);
+}
